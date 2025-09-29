@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Task</title>
+    <link rel="stylesheet" th:href="@{/style.css}" />
+    <style>
+        /* Import Google Font Poppins */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        body {
+            background-color: #d8f3dc; /* pastel green background */
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 400px;
+            text-align: center;
+            border-top: 5px solid #95d5b2; /* subtle pastel green accent */
+        }
+
+        h2 {
+            color: #40916c; /* darker pastel green */
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #95d5b2;
+            font-size: 14px;
+        }
+
+        button, .button {
+            background-color: #52b788; /* pastel green button */
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        button:hover, .button:hover {
+            background-color: #2d6a4f; /* darker green on hover */
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Add Task</h2>
+    <form th:action="@{/tasks/add}" method="post" th:object="${task}">
+        <input type="text" th:field="*{description}" placeholder="Task description" required/><br/>
+        <div class="button-container">
+            <button type="submit">Save</button>
+            <a th:href="@{/tasks}" class="button">Back to Tasks</a>
+        </div>
+    </form>
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>My Tasks</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e6e0f8; /* pastel purple background */
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding-top: 50px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            width: 450px;
+        }
+
+        h2 {
+            color: #6a4ca2; /* darker pastel purple */
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        /* Unified button style */
+        .button, .edit, .danger, .logout-btn {
+            background-color: #a085d0; /* pastel purple */
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border: none;
+        }
+
+        .button:hover, .edit:hover, .danger:hover, .logout-btn:hover {
+            background-color: #6a4ca2; /* darker purple on hover */
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .task-buttons {
+            display: flex;
+            gap: 5px;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>Your Tasks</h2>
+
+    <!-- Action Buttons -->
+    <div class="actions">
+        <a th:href="@{/tasks/add}" class="button">Add Task</a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </div>
+
+    <!-- Task List -->
+    <ul>
+        <li th:each="task : ${tasks}">
+            <span th:text="${task.description}"></span>
+            <div class="task-buttons">
+                <a th:href="@{/tasks/edit/{id}(id=${task.id})}" class="edit">Edit</a>
+                <a th:href="@{/tasks/delete/{id}(id=${task.id})}" class="danger">Delete</a>
+            </div>
+        </li>
+    </ul>
+</div>
+</body>
+</html>

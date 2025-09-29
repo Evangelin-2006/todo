@@ -1,0 +1,153 @@
+
+/* Global Styles */
+body {
+    font-family: 'Arial', sans-serif; /* basic clean font */
+    background: #f5f5f5; /* light gray */
+    color: #333;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Card container */
+.card {
+    width: 400px;
+    background: #fff; /* simple white card */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+/* Headings */
+h2 {
+    color: #333; /* dark gray */
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* Form inputs */
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 10px 0;
+    box-sizing: border-box;
+    background: #f9f9f9; /* very light gray */
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    color: #333;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #666;
+    outline: none;
+}
+
+/* Buttons (Add Task, Save, Logout) */
+button, .button {
+    display: block; /* full width */
+    width: 100%;
+    padding: 12px 16px;
+    background: #007BFF; /* basic blue */
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px 0;
+}
+
+button:hover, .button:hover {
+    background: #0056b3; /* darker blue on hover */
+}
+
+/* Links */
+a { 
+    color: #007BFF;
+    text-decoration: none; 
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* Danger links (Delete) */
+a.danger { 
+    color: #fff;
+    background: #dc3545; /* basic red */
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+a.danger:hover {
+    background: #a71d2a;
+}
+
+/* Action section */
+.actions { 
+    margin-bottom: 20px; 
+    text-align: center;
+}
+
+.actions a, .actions button {
+    margin: 0 8px;
+}
+
+/* Task list */
+ul { 
+    list-style: none; 
+    padding: 0; 
+}
+
+li { 
+    padding: 14px 16px; 
+    margin-bottom: 10px;
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    border-radius: 8px;
+    background: #f1f1f1; /* light gray task background */
+    transition: 0.3s;
+}
+
+li:hover {
+    background: #e0e0e0;
+}
+
+/* Logout form */
+form.logout-form {
+    display: inline-block;
+}
+
+form.logout-form button {
+    font-size: 0.9rem;
+    background: #007BFF;
+    color: #fff;
+    border-radius: 8px;
+    padding: 6px 12px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+form.logout-form button:hover {
+    background: #0056b3;
+}
+.login-card, .register-card {
+    background: linear-gradient(90deg, #B5D9FF, #A1C4FF);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+}
